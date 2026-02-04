@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Kirish - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="card p-8">
+        <h1 class="text-3xl font-bold text-center mb-6" style="font-family: var(--font-heading);">
+            Tizimga kirish
+        </h1>
+
+
+
+        <form method="POST" action="/login">
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">Email</label>
+                <input type="email" name="email" required
+                    class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                    placeholder="email@example.com">
+            </div>
+
+            <div class="mb-6">
+                <label class="block mb-2 font-medium">Parol</label>
+                <input type="password" name="password" required
+                    class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                    placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="w-full btn-primary py-3">
+                Kirish
+            </button>
+        </form>
+
+        <p class="text-center mt-6" style="color: var(--text-secondary);">
+            Akkauntingiz yo'qmi?
+            <a href="/register" class="text-indigo-600 hover:underline font-medium">
+                Ro'yxatdan o'ting
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

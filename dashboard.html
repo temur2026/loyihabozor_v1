@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2" style="font-family: var(--font-heading);">
+        🔐 Admin Panel
+    </h1>
+    <p style="color: var(--text-secondary);">Platformani boshqarish</p>
+</div>
+
+<!-- Statistics -->
+<div class="grid md:grid-cols-4 gap-6 mb-8">
+    <div class="card p-6">
+        <div class="text-3xl mb-2">👥</div>
+        <p class="text-2xl font-bold">{{ total_users }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Foydalanuvchilar</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">📦</div>
+        <p class="text-2xl font-bold">{{ total_products }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Jami e'lonlar</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">⏳</div>
+        <p class="text-2xl font-bold">{{ pending_products|length }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Kutilmoqda</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">💬</div>
+        <p class="text-2xl font-bold">{{ total_messages }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Xabarlar</p>
+    </div>
+</div>
+
+<!-- Pending Products -->
+<div class="card p-6">
+    <h2 class="text-2xl font-bold mb-6" style="font-family: var(--font-heading);">
+        Moderatsiya kutayotgan e'lonlar
+    </h2>
+    
+    {% if pending_products %}
+    <div class="space-y-4">
+        {% for product in pending_products %}
+        <div class="p-4 border rounded-lg" style="border-color: var(--border-color);">
+            <div class="flex gap-4">
+                {% if product.image %}
+                <img src="/static/uploads/{{ product.image }}" 
+                     alt="{{ product.title }}" 
+                     class="w-32 h-32 object-cover rounded-lg">
+                {% else %}
+                <div class="w-32 h-32 flex items-center justify-center text-4xl rounded-lg" 
+                     style="background-color: var(--bg-secondary);">
+                    {% if product.category == 'Botlar' %}🤖
+                    {% elif product.category == 'Saytlar' %}🌐
+                    {% else %}💼
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">{{ product.title }}</h3>
+                            <p class="text-sm mb-2" style="color: var(--text-secondary);">
+                                {{ product.category }} • {{ product.formatted_price() }}
+                            </p>
+                        </div>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">
+                            ⏳ Kutilmoqda
+                        </span>
+                    </div>
+                    
+                    <p class="text-sm mb-3 line-clamp-2" style="color: var(--text-secondary);">
+                        {{ product.description[:200] }}...
+                    </p>
+                    
+                    <div class="flex items-center gap-2 mb-4 text-sm" style="color: var(--text-secondary);">
+                        <span>👤 {{ product.seller.fio or product.seller.email }}</span>
+                        <span>•</span>
+                        <span>📅 {{ product.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <a href="/admin/approve/{{ product.id }}" 
+                           class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                            ✅ Tasdiqlash
+                        </a>
+                        <a href="/admin/reject/{{ product.id }}" 
+                           class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            ❌ Rad etish
+                        </a>
+                        <a href="/product/{{ product.id }}" 
+                           target="_blank"
+                           class="px-4 py-2 border rounded-lg hover:bg-gray-50 transition"
+                           style="border-color: var(--border-color);">
+                            👁️ Ko'rish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12" style="color: var(--text-secondary);">
+        <div class="text-6xl mb-4">✅</div>
+        <p class="text-xl">Moderatsiya kutayotgan e'lonlar yo'q</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Quick Actions -->
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+    <div class="card p-6">
+        <h3 class="font-bold mb-4" style="font-family: var(--font-heading);">
+            📊 Tezkor harakatlar
+        </h3>
+        <div class="space-y-2">
+            <a href="/products" class="block p-3 rounded-lg hover:bg-gray-50 transition">
+                📦 Barcha e'lonlar
+            </a>
+            <a href="#" class="block p-3 rounded-lg hover:bg-gray-50 transition">
+                👥 Foydalanuvchilar
+            </a>
+            <a href="#" class="block p-3 rounded-lg hover:bg-gray-50 transition">
+                📢 Reklama qo'shish
+            </a>
+        </div>
+    </div>
+    
+    <div class="card p-6">
+        <h3 class="font-bold mb-4" style="font-family: var(--font-heading);">
+            ⚠️ Shubhali xabarlar
+        </h3>
+        <p style="color: var(--text-secondary);">
+            AI tomonidan shubhali deb topilgan xabarlar bu yerda ko'rinadi
+        </p>
+        <button class="mt-4 px-4 py-2 border rounded-lg hover:bg-gray-50 transition w-full"
+                style="border-color: var(--border-color);">
+            Xabarlarni ko'rish
+        </button>
+    </div>
+</div>
+{% endblock %}

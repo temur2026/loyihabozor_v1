@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Emailni tasdiqlash - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="card p-8 text-center">
+        <div class="text-6xl mb-4">📧</div>
+        
+        <h1 class="text-3xl font-bold mb-4" style="font-family: var(--font-heading);">
+            Emailni tasdiqlash
+        </h1>
+        
+        <p class="mb-6" style="color: var(--text-secondary);">
+            Emailingizga 6 xonali tasdiqlash kodi yuborildi. Iltimos, kodni kiriting.
+        </p>
+        
+        <form method="POST" action="/verify-email">
+            <div class="mb-6">
+                <input 
+                    type="text" 
+                    name="code" 
+                    required
+                    maxlength="6"
+                    pattern="\d{6}"
+                    class="w-full px-4 py-4 text-center text-2xl font-bold tracking-widest rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                    placeholder="000000"
+                    autofocus
+                >
+            </div>
+            
+            <button type="submit" class="w-full btn-primary py-3">
+                Tasdiqlash
+            </button>
+        </form>
+        
+        <p class="mt-6 text-sm" style="color: var(--text-secondary);">
+            Kod 10 daqiqa davomida amal qiladi
+        </p>
+    </div>
+</div>
+
+<script>
+    // Faqat raqam kiritish
+    document.querySelector('input[name="code"]').addEventListener('input', function(e) {
+        this.value = this.value.replace(/\D/g, '');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Profilni to'ldirish - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="card p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold mb-2" style="font-family: var(--font-heading);">
+                Profilni to'ldiring
+            </h1>
+            <p style="color: var(--text-secondary);">
+                Bu ma'lumotlar xaridorlarga ko'rinadi
+            </p>
+        </div>
+        
+        <form method="POST" action="/complete-profile">
+            <div class="mb-6">
+                <label class="block mb-2 font-medium">Soha *</label>
+                <select 
+                    name="soha" 
+                    required
+                    class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                >
+                    <option value="">Tanlang</option>
+                    <option value="Dasturchi">Dasturchi</option>
+                    <option value="Dizayner">Dizayner</option>
+                    <option value="Marketolog">Marketolog</option>
+                    <option value="Kontent kreator">Kontent kreator</option>
+                    <option value="SMM mutaxassis">SMM mutaxassis</option>
+                    <option value="Video montajchi">Video montajchi</option>
+                    <option value="Frilancer">Frilancer</option>
+                    <option value="Boshqa">Boshqa</option>
+                </select>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block mb-2 font-medium">Ish tajribasi *</label>
+                <select 
+                    name="staj" 
+                    required
+                    class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                >
+                    <option value="">Tanlang</option>
+                    <option value="1 yildan kam">1 yildan kam</option>
+                    <option value="1-2 yil">1-2 yil</option>
+                    <option value="3-5 yil">3-5 yil</option>
+                    <option value="5+ yil">5+ yil</option>
+                </select>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block mb-2 font-medium">Telefon raqami *</label>
+                <input 
+                    type="tel" 
+                    name="tel" 
+                    required
+                    pattern="\+998[0-9]{9}"
+                    class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                    placeholder="+998901234567"
+                >
+                <p class="text-sm mt-2" style="color: var(--text-secondary);">
+                    Format: +998901234567
+                </p>
+            </div>
+            
+            <button type="submit" class="w-full btn-primary py-4">
+                Saqlash va davom etish
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

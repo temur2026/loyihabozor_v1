@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}💎 loyihabozor.uz - Zamonaviy Raqamli Bozor{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="text-center py-24 anim-item" data-anim="fadeIn" data-delay="0.2">
+    <div style="font-size: 80px; margin-bottom: 30px; filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));"
+        class="anim-item" data-anim="zoomIn" data-delay="0.5">💎</div>
+
+    <h1
+        style="font-family: var(--font-heading); font-size: 5rem; font-weight: 700; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1px;">
+        Universal<br>
+        <span style="color: var(--color-gold); font-style: italic;">Raqamli Bozor</span>
+    </h1>
+
+    <p
+        style="font-size: 1.4rem; opacity: 0.8; max-width: 700px; margin: 0 auto 50px; line-height: 1.8; font-weight: 300; letter-spacing: 0.5px;">
+        Eng sara loyihalar, xizmatlar va eksklyuziv obunalarni
+        <span style="color: var(--color-gold); border-bottom: 1px solid rgba(212, 175, 55, 0.3);">ishonchli</span> sotib
+        oling
+    </p>
+
+    <!-- Search Bar -->
+    <div class="max-w-3xl mx-auto mb-20 anim-item" data-anim="slideUp" data-delay="0.8">
+        <form action="/products" method="GET" class="relative">
+            <input type="text" name="search" placeholder="🔍 Qidiruv..."
+                class="w-full px-10 py-6 pr-40 rounded-lg text-lg"
+                style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(212, 175, 55, 0.2); color: white; outline: none; transition: all 0.3s; font-family: var(--font-body);">
+            <button type="submit" class="btn-modern absolute right-2 top-2" style="padding: 14px 35px;">
+                Qidirish
+            </button>
+        </form>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mt-20">
+        <a href="/products" class="glass-card p-10 anim-item hover:scale-105 transition-transform cursor-pointer"
+            data-anim="slideUp" data-delay="1.0" style="text-decoration: none;">
+            <div style="font-size: 3rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-gold);">
+                500+</div>
+            <p
+                style="opacity: 0.6; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-top: 10px;">
+                E'lonlar</p>
+        </a>
+        <a href="/register" class="glass-card p-10 anim-item hover:scale-105 transition-transform cursor-pointer"
+            data-anim="slideUp" data-delay="1.2" style="text-decoration: none;">
+            <div style="font-size: 3rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-gold);">
+                1000+</div>
+            <p
+                style="opacity: 0.6; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-top: 10px;">
+                Foydalanuvchilar</p>
+        </a>
+        <a href="#xavfsizlik" onclick="showAIInfo()"
+            class="glass-card p-10 anim-item hover:scale-105 transition-transform cursor-pointer" data-anim="slideUp"
+            data-delay="1.4" style="text-decoration: none;">
+            <div style="font-size: 3rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-gold);">
+                100%</div>
+            <p
+                style="opacity: 0.6; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-top: 10px;">
+                Xavfsiz</p>
+        </a>
+    </div>
+</div>
+
+<div class="my-32">
+    <div class="text-center mb-16">
+        <h2 style="font-family: var(--font-heading); font-size: 3rem; font-weight: 700; margin-bottom: 15px;">
+            Kategoriyalar
+        </h2>
+        <div style="width: 80px; height: 3px; background: var(--color-gold); margin: 0 auto;"></div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        {% set categories_data = [
+        {'name': 'Loyihalar', 'icon': '📁', 'color': '#667eea'},
+        {'name': 'Kurs ishlari', 'icon': '📚', 'color': '#764ba2'},
+        {'name': 'Botlar', 'icon': '🤖', 'color': '#f093fb'},
+        {'name': 'Saytlar', 'icon': '🌐', 'color': '#4facfe'},
+        {'name': 'Obunalar', 'icon': '🔔', 'color': '#43e97b'},
+        {'name': 'Raqamli xizmatlar', 'icon': '⚡', 'color': '#fa709a'}
+        ] %}
+
+        {% for cat in categories_data %}
+        <a href="/products?category={{ cat.name }}" class="glass-card p-10 text-center group anim-item"
+            data-anim="fadeIn" data-delay="{{ loop.index * 0.1 }}">
+            <div style="font-size: 3.5rem; margin-bottom: 20px; transition: all 0.4s;"
+                class="group-hover:scale-110 group-hover:rotate-6">
+                {{ cat.icon }}
+            </div>
+            <div
+                style="font-weight: 600; font-size: 1rem; color: #f8fafc; text-transform: uppercase; letter-spacing: 1px;">
+                {{ cat.name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Latest Products -->
+<div class="my-32">
+    <div class="flex justify-between items-end mb-16 border-b border-gold/10 pb-8">
+        <div>
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; font-weight: 700; margin-bottom: 10px;">
+                E'lonlar
+            </h2>
+            <p style="opacity: 0.6; letter-spacing: 1px;">Eng so'nggi qo'shilgan mahsulotlar</p>
+        </div>
+        <a href="/products" class="btn-modern">
+            Katalog <i class="fas fa-arrow-right ml-2" style="font-size: 0.8rem;"></i>
+        </a>
+    </div>
+
+    {% if products %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% for product in products %}
+        <a href="/product/{{ product.id }}" class="glass-card overflow-hidden group anim-item" data-anim="slideUp"
+            data-delay="{{ loop.index * 0.1 }}">
+
+            <!-- Image Wrap -->
+            <div class="relative overflow-hidden" style="height: 240px;">
+                {% if product.image %}
+                <img src="/static/uploads/{{ product.image }}" alt="{{ product.title }}"
+                    class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center text-6xl random-bg opacity-80"
+                    style="background: #1e293b;">
+                    {% if product.category == 'Botlar' %}🤖
+                    {% elif product.category == 'Saytlar' %}🌐
+                    {% elif product.category == 'Loyihalar' %}📁
+                    {% else %}💼
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Category Badge -->
+                <div class="absolute top-4 left-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest"
+                    style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--color-gold); backdrop-filter: blur(5px);">
+                    {{ product.category }}
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8">
+                <h3
+                    style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; line-height: 1.4; color: #ffffff;">
+                    {{ product.title }}
+                </h3>
+
+                <div class="flex justify-between items-center mt-6 pt-6 border-t border-white/5">
+                    <div class="price-tag" style="font-size: 1.4rem;">
+                        {{ product.formatted_price() }}
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 20px; display: flex; align-items: center; gap: 10px; opacity: 0.5; font-size: 0.8rem; letter-spacing: 0.5px;">
+                    <div style="width: 20px; height: 1px; background: var(--color-gold); opacity: 0.5;"></div>
+                    <span>{{ product.seller.fio or product.seller.email.split('@')[0] }}</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="glass-card p-24 text-center border-dashed">
+        <div style="font-size: 80px; margin-bottom: 30px; opacity: 0.3;">📦</div>
+        <h3
+            style="font-family: var(--font-heading); font-size: 2rem; font-weight: 600; margin-bottom: 20px; opacity: 0.6;">
+            Hozircha e'lonlar mavjud emas
+        </h3>
+        {% if current_user.is_authenticated %}
+        <a href="/product/create" class="btn-modern">
+            E'lon yaratish
+        </a>
+        {% else %}
+        <a href="/register" class="btn-modern">
+            Hisob yaratish
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="my-40 py-20 relative overflow-hidden">
+    <div class="text-center mb-20 anim-item" data-anim="fadeIn">
+        <h2 style="font-family: var(--font-heading); font-size: 3rem; font-weight: 700; margin-bottom: 15px;">
+            Afzalliklarimiz
+        </h2>
+        <p style="opacity: 0.5; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem;">Loyihabozor Premium
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-12">
+        <div class="glass-card p-12 text-center anim-item" data-anim="slideUp" data-delay="0.3">
+            <div style="font-size: 60px; margin-bottom: 30px; color: var(--color-gold);">🔒</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; margin-bottom: 15px;">
+                Maksimal Xavfsizlik
+            </h3>
+            <p style="opacity: 0.6; line-height: 1.8; font-weight: 300;">
+                Har bir tranzaksiya va foydalanuvchi ma'lumotlari ilg'or xavfsizlik protokollari bilan himoyalangan.
+            </p>
+        </div>
+
+        <div class="glass-card p-12 text-center anim-item" data-anim="slideUp" data-delay="0.5">
+            <div style="font-size: 60px; margin-bottom: 30px; color: var(--color-gold);">🤖</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; margin-bottom: 15px;">
+                AI Texnologiyalari
+            </h3>
+            <p style="opacity: 0.6; line-height: 1.8; font-weight: 300;">
+                Claude AI yordamida aqlli qidiruv va e'lonlarni optimallashtirish imkoniyati.
+            </p>
+        </div>
+
+        <div class="glass-card p-12 text-center anim-item" data-anim="slideUp" data-delay="0.7">
+            <div style="font-size: 60px; margin-bottom: 30px; color: var(--color-gold);">⚡</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; margin-bottom: 15px;">
+                Tezkor Muloqot
+            </h3>
+            <p style="opacity: 0.6; line-height: 1.8; font-weight: 300;">
+                Sotuvchi va xaridor o'rtasida real-vaqtdagi qulay chat tizimi.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Final CTA -->
+<div class="glass-card p-24 text-center my-32 relative overflow-hidden anim-item" data-anim="fadeIn">
+    <div
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(to right, transparent, var(--color-gold), transparent);">
+    </div>
+
+    <h2 style="font-family: var(--font-heading); font-size: 4rem; font-weight: 700; margin-bottom: 25px;">
+        O'z loyihangizni <span style="color: var(--color-gold);">bugunoq</span> boshlang
+    </h2>
+    <p style="font-size: 1.2rem; opacity: 0.6; margin-bottom: 50px; font-weight: 300; letter-spacing: 1px;">
+        Minglab foydalanuvchilar orasida o'z o'rningizni toping
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-6">
+        {% if current_user.is_authenticated %}
+        <a href="/product/create" class="btn-modern" style="padding: 18px 50px;">
+            E'lon berish
+        </a>
+        {% else %}
+        <a href="/register" class="btn-modern" style="padding: 18px 50px;">
+            Ro'yxatdan o'tish
+        </a>
+        <a href="/login" class="btn-modern"
+            style="padding: 18px 50px; background: transparent; border: 1px solid var(--color-gold); color: var(--color-gold);">
+            Kirish
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes zoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .anim-item {
+        opacity: 0;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Animation Handler
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const anim = el.dataset.anim || 'fadeIn';
+                    const delay = el.dataset.delay || '0';
+                    el.style.animation = `${anim} 1s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}s both`;
+                    observer.unobserve(el);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.anim-item').forEach(el => observer.observe(el));
+
+        // Random Background - Subdued Gold/Navy Gradients
+        const colors = [
+            ['#0f172a', '#1e293b'],
+            ['#1e293b', '#0f172a'],
+            ['#0f172a', '#020617'],
+            ['#1e293b', '#334155']
+        ];
+        document.querySelectorAll('.random-bg').forEach(el => {
+            const pair = colors[Math.floor(Math.random() * colors.length)];
+            el.style.background = `linear-gradient(135deg, ${pair[0]} 0%, ${pair[1]} 100%)`;
+            el.style.border = '1px solid rgba(212, 175, 55, 0.1)';
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-8">
+    <!-- Main Content -->
+    <div class="lg:col-span-2">
+        <div class="card p-8">
+            <!-- Image -->
+            {% if product.image %}
+            <img src="/static/uploads/{{ product.image }}" 
+                 alt="{{ product.title }}" 
+                 class="w-full h-96 object-cover rounded-lg mb-6">
+            {% else %}
+            <div class="w-full h-96 flex items-center justify-center text-9xl rounded-lg mb-6" 
+                 style="background-color: var(--bg-secondary);">
+                {% if product.category == 'Botlar' %}🤖
+                {% elif product.category == 'Saytlar' %}🌐
+                {% elif product.category == 'Loyihalar' %}📁
+                {% else %}💼
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Title & Category -->
+            <div class="flex items-start justify-between mb-4">
+                <h1 class="text-3xl font-bold flex-1" style="font-family: var(--font-heading);">
+                    {{ product.title }}
+                </h1>
+                <span class="px-4 py-2 rounded-full text-sm ml-4" 
+                      style="background-color: var(--bg-secondary); color: var(--text-secondary);">
+                    {{ product.category }}
+                </span>
+            </div>
+            
+            <!-- Meta Info -->
+            <div class="flex items-center gap-4 mb-6 text-sm" style="color: var(--text-secondary);">
+                <span>👁️ {{ product.views }} ko'rildi</span>
+                <span>•</span>
+                <span>📅 {{ product.created_at.strftime('%d.%m.%Y') }}</span>
+            </div>
+            
+            <!-- Description -->
+            <div class="prose max-w-none mb-6">
+                <h2 class="text-xl font-bold mb-3" style="font-family: var(--font-heading);">Tavsif</h2>
+                <p class="whitespace-pre-wrap" style="color: var(--text-primary);">{{ product.description }}</p>
+            </div>
+        </div>
+        
+        <!-- Similar Products -->
+        {% if similar %}
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold mb-6" style="font-family: var(--font-heading);">O'xshash e'lonlar</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                {% for p in similar %}
+                <a href="/product/{{ p.id }}" class="card overflow-hidden">
+                    {% if p.image %}
+                    <img src="/static/uploads/{{ p.image }}" 
+                         alt="{{ p.title }}" 
+                         class="w-full h-40 object-cover">
+                    {% else %}
+                    <div class="w-full h-40 flex items-center justify-center text-5xl" 
+                         style="background-color: var(--bg-secondary);">
+                        {% if p.category == 'Botlar' %}🤖
+                        {% elif p.category == 'Saytlar' %}🌐
+                        {% else %}💼
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2 line-clamp-1">{{ p.title }}</h3>
+                        <span class="price text-lg">{{ p.formatted_price() }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="lg:col-span-1">
+        <div class="card p-6 sticky top-20">
+            <!-- Price -->
+            <div class="mb-6 pb-6 border-b" style="border-color: var(--border-color);">
+                <p class="text-sm mb-2" style="color: var(--text-secondary);">Narx</p>
+                <p class="price text-3xl">{{ product.formatted_price() }}</p>
+            </div>
+            
+            <!-- Seller Info -->
+            <div class="mb-6 pb-6 border-b" style="border-color: var(--border-color);">
+                <p class="text-sm mb-3" style="color: var(--text-secondary);">Sotuvchi</p>
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl" 
+                         style="background-color: var(--bg-secondary);">
+                        👤
+                    </div>
+                    <div>
+                        <p class="font-semibold">{{ product.seller.fio or 'Foydalanuvchi' }}</p>
+                        {% if product.seller.soha %}
+                        <p class="text-sm" style="color: var(--text-secondary);">{{ product.seller.soha }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if product.seller.staj %}
+                <p class="text-sm" style="color: var(--text-secondary);">
+                    📊 Tajriba: {{ product.seller.staj }}
+                </p>
+                {% endif %}
+            </div>
+            
+            <!-- Contact Button -->
+            {% if current_user.is_authenticated %}
+                {% if current_user.id != product.seller_id %}
+                <a href="/chat/{{ product.seller_id }}" 
+                   class="block w-full btn-primary text-center py-4">
+                    💬 Bog'lanish
+                </a>
+                {% else %}
+                <div class="text-center p-4 rounded-lg" style="background-color: var(--bg-secondary); color: var(--text-secondary);">
+                    Bu sizning e'loningiz
+                </div>
+                {% endif %}
+            {% else %}
+            <a href="/login" 
+               class="block w-full btn-primary text-center py-4">
+                Bog'lanish uchun kiring
+            </a>
+            {% endif %}
+            
+            <p class="text-xs text-center mt-4" style="color: var(--text-secondary);">
+                🔒 Barcha muloqot platformada xavfsiz amalga oshiriladi
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

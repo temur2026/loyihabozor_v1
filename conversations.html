@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Xabarlar - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8" style="font-family: var(--font-heading);">
+        💬 Xabarlar
+    </h1>
+    
+    {% if conversations %}
+    <div class="space-y-4">
+        {% for conv in conversations %}
+        <a href="/chat/{{ conv.user.id }}" 
+           class="card p-6 flex items-center gap-4 hover:shadow-lg transition">
+            <!-- Avatar -->
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl flex-shrink-0" 
+                 style="background-color: var(--bg-secondary);">
+                👤
+            </div>
+            
+            <!-- Content -->
+            <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <h3 class="font-bold text-lg">{{ conv.user.fio or 'Foydalanuvchi' }}</h3>
+                        <p class="text-sm" style="color: var(--text-secondary);">
+                            {{ conv.user.soha or 'Foydalanuvchi' }}
+                        </p>
+                    </div>
+                    
+                    {% if conv.last_message %}
+                    <span class="text-sm flex-shrink-0 ml-4" style="color: var(--text-secondary);">
+                        {{ conv.last_message.created_at.strftime('%d.%m.%Y %H:%M') }}
+                    </span>
+                    {% endif %}
+                </div>
+                
+                {% if conv.last_message %}
+                <p class="text-sm line-clamp-2 {% if conv.unread > 0 %}font-semibold{% endif %}" 
+                   style="color: var(--text-secondary);">
+                    {% if conv.last_message.sender_id == current_user.id %}
+                    Siz: 
+                    {% endif %}
+                    {{ conv.last_message.content }}
+                </p>
+                {% endif %}
+            </div>
+            
+            <!-- Unread badge -->
+            {% if conv.unread > 0 %}
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
+                {{ conv.unread }}
+            </div>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card p-12 text-center">
+        <div class="text-6xl mb-4">💬</div>
+        <h2 class="text-2xl font-bold mb-2" style="font-family: var(--font-heading);">
+            Xabarlar yo'q
+        </h2>
+        <p class="mb-6" style="color: var(--text-secondary);">
+            E'lonlarga xabar yuboring va suhbatlar bu yerda paydo bo'ladi
+        </p>
+        <a href="/products" class="btn-primary inline-block">
+            E'lonlarni ko'rish
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

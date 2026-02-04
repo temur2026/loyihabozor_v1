@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Kabinet - loyihabozor.uz{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2" style="font-family: var(--font-heading);">
+        Shaxsiy kabinet
+    </h1>
+    <p style="color: var(--text-secondary);">Xush kelibsiz, {{ current_user.fio or current_user.email }}!</p>
+</div>
+
+<!-- Stats -->
+<div class="grid md:grid-cols-4 gap-6 mb-8">
+    <div class="card p-6">
+        <div class="text-3xl mb-2">📦</div>
+        <p class="text-2xl font-bold">{{ products|length }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">E'lonlar</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">💬</div>
+        <p class="text-2xl font-bold">{{ unread_count }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">O'qilmagan xabarlar</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">👁️</div>
+        <p class="text-2xl font-bold">{{ products|sum(attribute='views') }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Jami ko'rishlar</p>
+    </div>
+    
+    <div class="card p-6">
+        <div class="text-3xl mb-2">✅</div>
+        <p class="text-2xl font-bold">{{ products|selectattr('status', 'equalto', 'approved')|list|length }}</p>
+        <p class="text-sm" style="color: var(--text-secondary);">Tasdiqlangan</p>
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="flex gap-4 mb-8">
+    <a href="/product/create" class="btn-primary">
+        ➕ Yangi e'lon yaratish
+    </a>
+    <a href="/messages" class="px-6 py-3 border rounded-lg hover:bg-gray-50 transition"
+       style="border-color: var(--border-color);">
+        💬 Xabarlar
+    </a>
+</div>
+
+<!-- Profile Info -->
+<div class="card p-6 mb-8">
+    <h2 class="text-xl font-bold mb-4" style="font-family: var(--font-heading);">Profil ma'lumotlari</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">To'liq ism</p>
+            <p class="font-medium">{{ current_user.fio or 'Ko\'rsatilmagan' }}</p>
+        </div>
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">Email</p>
+            <p class="font-medium">{{ current_user.email }}</p>
+        </div>
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">Soha</p>
+            <p class="font-medium">{{ current_user.soha or 'Ko\'rsatilmagan' }}</p>
+        </div>
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">Tajriba</p>
+            <p class="font-medium">{{ current_user.staj or 'Ko\'rsatilmagan' }}</p>
+        </div>
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">Telefon</p>
+            <p class="font-medium">{{ current_user.tel or 'Ko\'rsatilmagan' }}</p>
+        </div>
+        <div>
+            <p class="text-sm mb-1" style="color: var(--text-secondary);">Tasdiqlangan</p>
+            <p class="font-medium">{{ '✅ Ha' if current_user.verified else '❌ Yo\'q' }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- My Products -->
+<div class="card p-6">
+    <h2 class="text-xl font-bold mb-6" style="font-family: var(--font-heading);">Mening e'lonlarim</h2>
+    
+    {% if products %}
+    <div class="space-y-4">
+        {% for product in products %}
+        <div class="flex gap-4 p-4 rounded-lg border" style="border-color: var(--border-color);">
+            {% if product.image %}
+            <img src="/static/uploads/{{ product.image }}" 
+                 alt="{{ product.title }}" 
+                 class="w-24 h-24 object-cover rounded-lg">
+            {% else %}
+            <div class="w-24 h-24 flex items-center justify-center text-3xl rounded-lg" 
+                 style="background-color: var(--bg-secondary);">
+                {% if product.category == 'Botlar' %}🤖
+                {% elif product.category == 'Saytlar' %}🌐
+                {% else %}💼
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <div class="flex-1">
+                <div class="flex items-start justify-between mb-2">
+                    <h3 class="font-semibold text-lg">{{ product.title }}</h3>
+                    <span class="px-3 py-1 rounded-full text-sm
+                        {% if product.status == 'approved' %}bg-green-100 text-green-800
+                        {% elif product.status == 'pending' %}bg-yellow-100 text-yellow-800
+                        {% else %}bg-red-100 text-red-800{% endif %}">
+                        {% if product.status == 'approved' %}✅ Tasdiqlangan
+                        {% elif product.status == 'pending' %}⏳ Kutilmoqda
+                        {% else %}❌ Rad etilgan{% endif %}
+                    </span>
+                </div>
+                
+                <p class="text-sm mb-3 line-clamp-2" style="color: var(--text-secondary);">
+                    {{ product.description[:150] }}...
+                </p>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4 text-sm" style="color: var(--text-secondary);">
+                        <span class="font-bold" style="color: var(--accent);">{{ product.formatted_price() }}</span>
+                        <span>👁️ {{ product.views }}</span>
+                        <span>📅 {{ product.created_at.strftime('%d.%m.%Y') }}</span>
+                    </div>
+                    
+                    <a href="/product/{{ product.id }}" 
+                       class="text-indigo-600 hover:underline text-sm font-medium">
+                        Ko'rish →
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12" style="color: var(--text-secondary);">
+        <div class="text-6xl mb-4">📦</div>
+        <p class="text-xl mb-4">Sizda hali e'lonlar yo'q</p>
+        <a href="/product/create" class="btn-primary inline-block">
+            Birinchi e'loningizni yarating
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
